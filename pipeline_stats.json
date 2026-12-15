@@ -1,0 +1,384 @@
+{
+  "generated_at": "2026-12-15T22:17:40",
+  "total_duration_sec": 5466.0,
+  "summary": {
+    "total_executed": 11,
+    "done": 11,
+    "resolved_stage1_local": 8,
+    "resolved_stage2_antigravity": 3,
+    "failed": 0
+  },
+  "tasks": [
+    {
+      "id": "T0_project_foundation_and_api",
+      "worker": "GPU0-Coder",
+      "status": "DONE",
+      "stage_resolved": "Stage2-Antigravity",
+      "stage1_attempts": 4,
+      "stage2_attempts": 1,
+      "stage1_agent_sec": 833.3,
+      "stage1_build_sec": 14.8,
+      "stage2_agent_sec": 664.2,
+      "stage2_build_sec": 1.1,
+      "duration_sec": 1513.5,
+      "attempt_history": [
+        {
+          "stage": "S1",
+          "try": 1,
+          "result": "OTHER",
+          "summary": "Build fehlgeschlagen (siehe Log)",
+          "agent_s": 288.5,
+          "build_s": 6.5
+        },
+        {
+          "stage": "S1",
+          "try": 2,
+          "result": "OTHER",
+          "summary": "Build fehlgeschlagen (siehe Log)",
+          "agent_s": 11.0,
+          "build_s": 1.1
+        },
+        {
+          "stage": "S1",
+          "try": 3,
+          "result": "OTHER",
+          "summary": "Build fehlgeschlagen (siehe Log)",
+          "agent_s": 344.1,
+          "build_s": 1.0
+        },
+        {
+          "stage": "S1",
+          "try": 4,
+          "result": "OTHER",
+          "summary": "Build fehlgeschlagen (siehe Log)",
+          "agent_s": 189.7,
+          "build_s": 6.2
+        },
+        {
+          "stage": "S2-AGY",
+          "try": 1,
+          "result": "PASS",
+          "agent_s": 664.2,
+          "build_s": 1.1
+        }
+      ],
+      "handoff_reason": "OTHER: Build fehlgeschlagen (siehe Log)",
+      "diff_stat": "keine Diff-Stats",
+      "last_error": "Starting a Gradle Daemon, 2 incompatible Daemons could not be reused, use --status for details\n\nFAILURE: Build failed with an exception.\n\n* Where:\nBuild file '/home/madmin/projects/syscore-core/.worktrees/T0_project_foundation_and_api/build.gradle' line: 12\n\n* What went wrong:\nA problem occurred evaluating root project 'T0_project_foundation_and_api'.\n> Could not get unknown property 'mod_version' for root project 'T0_project_foundation_and_api' of type org.gradle.api.Project.\n\n* Try:\n> Run with --stacktrace option to get the stack trace.\n> Run with --info or --debug option to get more log output.\n> Run with --scan to generate a Build Scan (powered by Develocity).\n> Get more help at https://help.gradle.org.\n\nBUILD FAILED in 5s\n"
+    },
+    {
+      "id": "T1A_power_and_busbar_engine",
+      "worker": "GPU1-Coder",
+      "status": "DONE",
+      "stage_resolved": "Stage1-Local",
+      "stage1_attempts": 1,
+      "stage2_attempts": 0,
+      "stage1_agent_sec": 492.0,
+      "stage1_build_sec": 6.5,
+      "stage2_agent_sec": 0.0,
+      "stage2_build_sec": 0.0,
+      "duration_sec": 498.6,
+      "attempt_history": [
+        {
+          "stage": "S1",
+          "try": 1,
+          "result": "PASS",
+          "agent_s": 492.0,
+          "build_s": 6.5
+        }
+      ],
+      "handoff_reason": "",
+      "diff_stat": "1 file changed, 1 insertion(+)",
+      "last_error": ""
+    },
+    {
+      "id": "T1B_data_and_fluid_engines",
+      "worker": "GPU0-Coder",
+      "status": "DONE",
+      "stage_resolved": "Stage1-Local",
+      "stage1_attempts": 1,
+      "stage2_attempts": 0,
+      "stage1_agent_sec": 900.1,
+      "stage1_build_sec": 6.6,
+      "stage2_agent_sec": 0.0,
+      "stage2_build_sec": 0.0,
+      "duration_sec": 906.8,
+      "attempt_history": [
+        {
+          "stage": "S1",
+          "try": 1,
+          "result": "PASS",
+          "agent_s": 900.1,
+          "build_s": 6.6
+        }
+      ],
+      "handoff_reason": "",
+      "diff_stat": "1 file changed, 1 insertion(+)",
+      "last_error": ""
+    },
+    {
+      "id": "T2A_materials_tiers_and_machines_core",
+      "worker": "GPU1-Coder",
+      "status": "DONE",
+      "stage_resolved": "Stage1-Local",
+      "stage1_attempts": 1,
+      "stage2_attempts": 0,
+      "stage1_agent_sec": 446.7,
+      "stage1_build_sec": 6.3,
+      "stage2_agent_sec": 0.0,
+      "stage2_build_sec": 0.0,
+      "duration_sec": 453.1,
+      "attempt_history": [
+        {
+          "stage": "S1",
+          "try": 1,
+          "result": "PASS",
+          "agent_s": 446.7,
+          "build_s": 6.3
+        }
+      ],
+      "handoff_reason": "",
+      "diff_stat": "keine Diff-Stats",
+      "last_error": ""
+    },
+    {
+      "id": "T2B_multiblock_crafting_and_manual_core",
+      "worker": "GPU0-Coder",
+      "status": "DONE",
+      "stage_resolved": "Stage2-Antigravity",
+      "stage1_attempts": 4,
+      "stage2_attempts": 1,
+      "stage1_agent_sec": 787.6,
+      "stage1_build_sec": 11.2,
+      "stage2_agent_sec": 404.3,
+      "stage2_build_sec": 1.1,
+      "duration_sec": 1204.4,
+      "attempt_history": [
+        {
+          "stage": "S1",
+          "try": 1,
+          "result": "OTHER",
+          "summary": "Build fehlgeschlagen (siehe Log)",
+          "agent_s": 610.4,
+          "build_s": 5.9
+        },
+        {
+          "stage": "S1",
+          "try": 2,
+          "result": "OTHER",
+          "summary": "Build fehlgeschlagen (siehe Log)",
+          "agent_s": 10.8,
+          "build_s": 1.3
+        },
+        {
+          "stage": "S1",
+          "try": 3,
+          "result": "OTHER",
+          "summary": "Build fehlgeschlagen (siehe Log)",
+          "agent_s": 113.2,
+          "build_s": 1.3
+        },
+        {
+          "stage": "S1",
+          "try": 4,
+          "result": "TEST",
+          "summary": "16 Test(s) fehlgeschlagen",
+          "agent_s": 53.2,
+          "build_s": 2.7
+        },
+        {
+          "stage": "S2-AGY",
+          "try": 1,
+          "result": "PASS",
+          "agent_s": 404.3,
+          "build_s": 1.1
+        }
+      ],
+      "handoff_reason": "TEST: 16 Test(s) fehlgeschlagen",
+      "diff_stat": "keine Diff-Stats",
+      "last_error": "Reusing configuration cache.\n> Task :processTestResources NO-SOURCE\n> Task :generateModMetadata UP-TO-DATE\n> Task :processResources UP-TO-DATE\n> Task :createMinecraftArtifacts UP-TO-DATE\n> Task :compileJava\n> Task :classes\n> Task :compileTestJava\n> Task :testClasses\n\n> Task :test FAILED\n\nCraftingLogicTest > testAutocrafterCraftsUntilOutputBufferIsFull FAILED\n    java.lang.AssertionError at CraftingLogicTest.java:120\n\nCraftingLogicTest > testAutocrafterHaltsWithoutSufficientInputs FAILED\n    java.lang.AssertionError at CraftingLogicTest.java:120\n\nCraftingLogicTest > testManualRegistryFallsBackToEnglish FAILED\n    java.lang.NoClassDefFoundError at CraftingLogicTest.java:265\n        Caused by: java.lang.ClassNotFoundException at CraftingLogicTest.java:265\n\nCraftingLogicTest > testManualRegistryLoadsGermanAndEnglishChapters FAILED\n    java.lang.NoClassDefFoundError at CraftingLogicTest.java:239\n        Caused by: java.lang.ClassNotFoundException at CraftingLogicTest.java:239\n\nCraftingLogicTest > testManualRegistryMergesAddonNamespaceAndSorts FAILED\n    java.lang.NoClassDefFoundError at CraftingLogicTest.java:278\n        Caused by: java.lang.ClassNotFoundException at CraftingLogicTest.java:278\n\nCraftingLogicTest > testWorkbenchGridCountsAndClearing FAILED\n    java.lang.AssertionError at CraftingLogicTest.java:120\n\nStructureIndexTest > testCabinetPatternValidates FAILED\n    java.lang.IllegalArgumentException at StructureIndexTest.java:46\n\nStructureIndexTest > testCabinetRejectsWrongBlock FAILED\n    java.lang.IllegalArgumentException at StructureIndexTest.java:46\n\nStructureIndexTest > testCompletedStructureHasNoBuildTarget FAILED\n    java.lang.IllegalArgumentException at StructureIndexTest.java:46\n\nStructureIndexTest > testFindAffectedControllersIgnoresOutsideChanges FAILED\n    java.lang.IllegalArgumentException at StructureIndexTest.java:46\n\nStructureIndexTest > testLargeIndustrialPatternValidates FAILED\n    java.lang.IllegalArgumentException at StructureIndexTest.java:94\n\nStructureIndexTest > testMissingAndWrongBlockDiffing FAILED\n    java.lang.IllegalArgumentException at StructureIndexTest.java:94\n\nStructureIndexTest > testNextAutoBuildTargetIsBottomToTop FAILED\n    java.lang.IllegalArgumentException at StructureIndexTest.java:94\n\nStructureIndexTest > testRegistryStoresPatterns FAILED\n    java.lang.IllegalArgumentException at StructureIndexTest.java:46\n\nStructureIndexTest > testRotationForAllHorizontalFacings FAILED\n    java.lang.IllegalArgumentException at StructureIndexTest.java:64\n\nStructureIndexTest > testUnregisterRemovesControllerFromIndex FAILED\n    java.lang.IllegalArgumentException at StructureIndexTest.java:46\n\n27 tests completed, 16 failed\n\nFAILURE: Build failed with an exception.\n\n* What went wrong:\nExecution failed for task ':test'.\n> There were failing tests. See the report at: file:///home/madmin/projects/syscore-core/.worktrees/T2B_multiblock_crafting_and_manual_core/build/reports/tests/test/index.html\n\n* Try:\n> Run with --scan to generate a Build Scan (powered by Develocity).\n\nBUILD FAILED in 2s\n6 actionable tasks: 3 executed, 3 up-to-date\nConfiguration cache entry reused.\n"
+    },
+    {
+      "id": "T3_neoforge_platform_base_and_vfx",
+      "worker": "GPU1-Coder",
+      "status": "DONE",
+      "stage_resolved": "Stage2-Antigravity",
+      "stage1_attempts": 4,
+      "stage2_attempts": 1,
+      "stage1_agent_sec": 641.5,
+      "stage1_build_sec": 10.7,
+      "stage2_agent_sec": 370.6,
+      "stage2_build_sec": 1.1,
+      "duration_sec": 1023.9,
+      "attempt_history": [
+        {
+          "stage": "S1",
+          "try": 1,
+          "result": "OTHER",
+          "summary": "Build fehlgeschlagen (siehe Log)",
+          "agent_s": 282.7,
+          "build_s": 6.3
+        },
+        {
+          "stage": "S1",
+          "try": 2,
+          "result": "OTHER",
+          "summary": "Build fehlgeschlagen (siehe Log)",
+          "agent_s": 153.9,
+          "build_s": 1.5
+        },
+        {
+          "stage": "S1",
+          "try": 3,
+          "result": "OTHER",
+          "summary": "Build fehlgeschlagen (siehe Log)",
+          "agent_s": 169.0,
+          "build_s": 1.5
+        },
+        {
+          "stage": "S1",
+          "try": 4,
+          "result": "OTHER",
+          "summary": "Build fehlgeschlagen (siehe Log)",
+          "agent_s": 35.9,
+          "build_s": 1.4
+        },
+        {
+          "stage": "S2-AGY",
+          "try": 1,
+          "result": "PASS",
+          "agent_s": 370.6,
+          "build_s": 1.1
+        }
+      ],
+      "handoff_reason": "OTHER: Build fehlgeschlagen (siehe Log)",
+      "diff_stat": "keine Diff-Stats",
+      "last_error": "Reusing configuration cache.\n> Task :processTestResources NO-SOURCE\n> Task :generateModMetadata UP-TO-DATE\n> Task :processResources UP-TO-DATE\n> Task :createMinecraftArtifacts UP-TO-DATE\n\n> Task :compileJava FAILED\n/home/madmin/projects/syscore-core/.worktrees/T3_neoforge_platform_base_and_vfx/src/main/java/de/mts/syscore/platform/client/ui/SysCoreUiTheme.java:189: Fehler: Symbol nicht gefunden\n        gui.drawString(font, text, x, y, color);\n           ^\n  Symbol: Methode drawString(Font,String,int,int,int)\n  Ort: Variable gui von Typ GuiGraphicsExtractor\nHinweis: /home/madmin/projects/syscore-core/.worktrees/T3_neoforge_platform_base_and_vfx/src/main/java/de/mts/syscore/platform/blockentity/AbstractSysCoreBlockEntity.java verwendet oder \u00fcberschreibt eine veraltete API.\nHinweis: Wiederholen Sie die Kompilierung mit -Xlint:deprecation, um Details zu erhalten.\n1 Fehler\n\n[Incubating] Problems report is available at: file:///home/madmin/projects/syscore-core/.worktrees/T3_neoforge_platform_base_and_vfx/build/reports/problems/problems-report.html\n\nFAILURE: Build failed with an exception.\n\n* What went wrong:\nExecution failed for task ':compileJava'.\n> Compilation failed; see the compiler output below.\n  Hinweis: /home/madmin/projects/syscore-core/.worktrees/T3_neoforge_platform_base_and_vfx/src/main/java/de/mts/syscore/platform/blockentity/AbstractSysCoreBlockEntity.java verwendet oder \u00fcberschreibt eine veraltete API.\n  Hinweis: Wiederholen Sie die Kompilierung mit -Xlint:deprecation, um Details zu erhalten.\n  /home/madmin/projects/syscore-core/.worktrees/T3_neoforge_platform_base_and_vfx/src/main/java/de/mts/syscore/platform/client/ui/SysCoreUiTheme.java:189: Fehler: Symbol nicht gefunden\n          gui.drawString(font, text, x, y, color);\n             ^\n    Symbol: Methode drawString(Font,String,int,int,int)\n    Ort: Variable gui von Typ GuiGraphicsExtractor\n  1 Fehler\n\n* Try:\n> Check your code and dependencies to fix the compilation error(s)\n> Run with --scan to generate a Build Scan (powered by Develocity).\n\nBUILD FAILED in 1s\n4 actionable tasks: 1 executed, 3 up-to-date\nConfiguration cache entry reused.\n"
+    },
+    {
+      "id": "T4A_neoforge_infrastructure_and_machines",
+      "worker": "GPU0-Coder",
+      "status": "DONE",
+      "stage_resolved": "Stage1-Local",
+      "stage1_attempts": 1,
+      "stage2_attempts": 0,
+      "stage1_agent_sec": 45.3,
+      "stage1_build_sec": 6.5,
+      "stage2_agent_sec": 0.0,
+      "stage2_build_sec": 0.0,
+      "duration_sec": 52.0,
+      "attempt_history": [
+        {
+          "stage": "S1",
+          "try": 1,
+          "result": "PASS",
+          "agent_s": 45.3,
+          "build_s": 6.5
+        }
+      ],
+      "handoff_reason": "",
+      "diff_stat": "keine Diff-Stats",
+      "last_error": ""
+    },
+    {
+      "id": "T4B_neoforge_crafting_ar_and_manual",
+      "worker": "GPU1-Coder",
+      "status": "DONE",
+      "stage_resolved": "Stage1-Local",
+      "stage1_attempts": 1,
+      "stage2_attempts": 0,
+      "stage1_agent_sec": 88.2,
+      "stage1_build_sec": 6.2,
+      "stage2_agent_sec": 0.0,
+      "stage2_build_sec": 0.0,
+      "duration_sec": 94.6,
+      "attempt_history": [
+        {
+          "stage": "S1",
+          "try": 1,
+          "result": "PASS",
+          "agent_s": 88.2,
+          "build_s": 6.2
+        }
+      ],
+      "handoff_reason": "",
+      "diff_stat": "keine Diff-Stats",
+      "last_error": ""
+    },
+    {
+      "id": "T5A_neoforge_registries_and_wiring",
+      "worker": "GPU0-Coder",
+      "status": "DONE",
+      "stage_resolved": "Stage1-Local",
+      "stage1_attempts": 1,
+      "stage2_attempts": 0,
+      "stage1_agent_sec": 26.9,
+      "stage1_build_sec": 6.3,
+      "stage2_agent_sec": 0.0,
+      "stage2_build_sec": 0.0,
+      "duration_sec": 33.4,
+      "attempt_history": [
+        {
+          "stage": "S1",
+          "try": 1,
+          "result": "PASS",
+          "agent_s": 26.9,
+          "build_s": 6.3
+        }
+      ],
+      "handoff_reason": "",
+      "diff_stat": "keine Diff-Stats",
+      "last_error": ""
+    },
+    {
+      "id": "T5B_assets_i18n_and_manual_json",
+      "worker": "GPU1-Coder",
+      "status": "DONE",
+      "stage_resolved": "Stage1-Local",
+      "stage1_attempts": 1,
+      "stage2_attempts": 0,
+      "stage1_agent_sec": 621.7,
+      "stage1_build_sec": 7.1,
+      "stage2_agent_sec": 0.0,
+      "stage2_build_sec": 0.0,
+      "duration_sec": 629.0,
+      "attempt_history": [
+        {
+          "stage": "S1",
+          "try": 1,
+          "result": "PASS",
+          "agent_s": 621.7,
+          "build_s": 7.1
+        }
+      ],
+      "handoff_reason": "",
+      "diff_stat": "keine Diff-Stats",
+      "last_error": ""
+    },
+    {
+      "id": "T6_integration_and_api_verification",
+      "worker": "GPU0-Coder",
+      "status": "DONE",
+      "stage_resolved": "Stage1-Local",
+      "stage1_attempts": 1,
+      "stage2_attempts": 0,
+      "stage1_agent_sec": 87.4,
+      "stage1_build_sec": 6.3,
+      "stage2_agent_sec": 0.0,
+      "stage2_build_sec": 0.0,
+      "duration_sec": 93.8,
+      "attempt_history": [
+        {
+          "stage": "S1",
+          "try": 1,
+          "result": "PASS",
+          "agent_s": 87.4,
+          "build_s": 6.3
+        }
+      ],
+      "handoff_reason": "",
+      "diff_stat": "keine Diff-Stats",
+      "last_error": ""
+    }
+  ]
+}

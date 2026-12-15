@@ -1,0 +1,525 @@
+
+===== [22:16:06] CMD: aider --model openai/qwen4-coder --weak-model openai/qwen4-coder --yes-always =====
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Creating empty file 
+/home/madmin/projects/syscore-core/.worktrees/T6_integration_and_api_verification/src/test/java/de/mts/syscore/SysCoreEnd
+ToEndTest.java
+Aider v0.86.2
+Model: openai/qwen4-coder with whole edit format
+Git repo: ../../.git/worktrees/T6_integration_and_api_verification with 175 files
+Repo-map: using 1024 tokens, auto refresh
+Added src/test/java/de/mts/syscore/SysCoreEndToEndTest.java to the chat.
+
+Initial repo scan can be slow in larger repos, but only happens once.
+
+Scanning repo:   0%|          | 0/176 [00:00<?, ?it/s]
+Scanning repo:   4%|▍         | 7/176 [00:00<00:06, 26.08it/s]
+Scanning repo:  12%|█▎        | 22/176 [00:00<00:02, 68.57it/s]
+Scanning repo:  28%|██▊       | 50/176 [00:00<00:00, 134.73it/s]
+Scanning repo:  57%|█████▋    | 100/176 [00:00<00:00, 245.50it/s]
+Scanning repo:  82%|████████▏ | 144/176 [00:00<00:00, 301.34it/s]
+Scanning repo: 100%|██████████| 176/176 [00:01<00:00, 173.99it/s]
+-------------------------------------------------------------------------------------------------------------------------
+
+► THINKING                                                                                                               
+
+The user wants a comprehensive end-to-end integration test suite in                                                      
+src/test/java/de/mts/syscore/SysCoreEndToEndTest.java. The file is currently empty.                                      
+
+Problem: I don't know the actual APIs of the classes involved (ZeroTickTopologyGraph, BusbarNode, BreakerMiddleware,     
+Tier1MachineLogic, NodePos, MultiblockRegistry, MultiblockPattern, StructureIndex, AutocrafterLogic, MaterialRegistry,   
+ManualRegistry, etc.). The summaries only give partial info. The user says "Trust this message as the true contents of   
+these files" — only for the added file (empty test file).                                                                
+
+I should ask clarifying questions? The instruction says: "If the request is ambiguous, ask questions." But also the user 
+wants implementation. Hmm. There's a tension: I cannot write compilable code against unknown APIs. The read-only files   
+list includes AutocrafterLogic.java, MultiblockPattern.java, MultiblockRegistry.java, NetworkDiagnosticPayload.java,     
+VfxPayload.java, StructureIndexTest.java, org/junit/Test.java, Description.java.                                         
+
+Notably, the repo has its own minimal JUnit-like test framework: src/test/java/org/junit/Test.java with                  
+@Retention(RUNTIME) @Target(METHOD) and a None extends Throwable inner class — that looks like a JUnit 3 style           
+TestCase-based framework (StructureIndexTest extends TestCase). The user asks for "JUnit 5" tests. But the repo appears  
+to have a hand-rolled JUnit shim (org.junit.Test annotation, org.junit.runner.Description). That's a conflict worth      
+pointing out.                                                                                                            
+
+Given the guidance: ask questions when ambiguous. But the user explicitly asked to implement. A reasonable approach:     
+point out that I need the actual API signatures of the production classes (they're read-only and only partially          
+summarized), and ask them to add them to the chat. Meanwhile, I could... hmm, but the instruction says I MUST output full
+file content if I propose changes. I could propose a first version based on assumptions, but that would likely not       
+compile.                                                                                                                 
+
+Best approach: Ask for the missing files to be added, listing exactly which classes/APIs I need. That's the honest,      
+expert response. But maybe the user expects me to just write it. The system prompt says: "Take requests for changes to   
+the supplied code. If the request is ambiguous, ask questions."                                                          
+
+I think the right move: explain that I can't write a compiling test suite without the production APIs, list the exact    
+files I need added, and note the JUnit 5 vs. bundled JUnit-shim conflict. Ask which they prefer.                         
+
+However, maybe I should provide something useful in the meantime? The rules say any file listing must be complete. I     
+could hold off entirely and just ask. I think asking is correct here — writing ~600 lines of test code against invented  
+APIs would be worse.                                                                                                     
+
+Let me be concrete and list what I need:                                                                                 
+
+ 1 src/main/java/de/mts/syscore/core/power/... — ZeroTickTopologyGraph, BusbarNode, BreakerMiddleware,                   
+   ConduitType/Conduit, PowerSource/FEConverter, Tier1MachineLogic, Voltage/Frequency types, LockoutState.               
+ 2 src/main/java/de/mts/syscore/core/multiblock/StructureIndex.java, NodePos.java, DirectionA.java (Direction?),         
+   PatternRequirement.java.                                                                                              
+ 3 src/main/java/de/mts/syscore/core/network/... — DataNetwork, BasicSwitch, Router, TelemetryDevice,                    
+   NetworkDiagnosticPayload (already read-only but need full content), edgeLoad calculation.                             
+ 4 src/main/java/de/mts/syscore/core/crafting/ExtendedWorkbenchLogic.java, AutocrafterLogic.java (full), Blueprint,      
+   RecipeRegistry.                                                                                                       
+ 5 src/main/java/de/mts/syscore/core/material/MaterialRegistry.java, ManualRegistry.java, ProcessModifier.               
+ 6 Build config: pom.xml / build.gradle — to know whether JUnit 5 (Jupiter) is on the classpath, given the repo ships its
+   own org.junit.Test shim and org.junit.runner.Description.                                                             
+
+Also ask about the JUnit 5 question: the repo has a hand-rolled org.junit.Test annotation and                            
+org.junit.runner.Description, and StructureIndexTest extends TestCase — that suggests a custom minimal runner. If JUnit 5
+(Jupiter) isn't actually a dependency, a Jupiter-based test won't run. Ask: should I use Jupiter                         
+(org.junit.jupiter.api.Test, Assertions) or the bundled shim?                                                            
+
+I'll ask these questions concisely in German.                                                                            
+
+I should not output a file listing yet. That's allowed — "Determine if any code changes are needed" — I determine I need 
+more info first.                                                                                                         
+
+Let me write the German response.                                                                                        
+
+-------------------------------------------------------------------------------------------------------------------------
+
+► ANSWER                                                                                                                 
+
+Bevor ich das Test-Schreiben anfange, muss ich dich auf zwei blockierende Punkte hinweisen – sonst produziere ich Code,  
+der garantiert nicht kompiliert bzw. nicht läuft.                                                                        
+
+1. Die Produktions-APIs fehlen mir                                                                                       
+
+Die Summaries enthalten nur Fragmente, und die meisten beteiligten Klassen sind mir überhaupt nicht bekannt. Für die     
+sechs geforderten Szenarien brauche ich zwingend die echten Signaturen (Konstruktoren, Factories, Methodennamen,         
+Enum-Namen, Record-Komponenten). Bitte füge dem Chat folgende Dateien hinzu:                                             
+
+ • Power / Zero-Tick:                                                                                                    
+    • ZeroTickTopologyGraph, BusbarNode, BreakerMiddleware, Conduit/ConduitType (400V 3-Phasig), die                     
+      FE-Converter-/Netzwerk-Quelle (400V/50Hz), Tier1MachineLogic (Crusher), Frequenz-/Spannungstypen sowie der         
+      Lockout-/Reset-Mechanismus (LOCKOUT-State).                                                                        
+ • Multiblock:                                                                                                           
+    • StructureIndex, NodePos, DirectionA (bzw. Direction), PatternRequirement – MultiblockPattern/MultiblockRegistry    
+      habe ich nur als Summary, die brauche ich auch in full.                                                            
+ • Netzwerk:                                                                                                             
+    • Data-/Network-Kernklassen: Observer, BasicSwitch, Router (VLAN-Bridging), Telemetry-Device,                        
+      edgeLoadMbps/edgeCapacityMbps-Berechnung, visibleDeviceIds.                                                        
+ • Crafting:                                                                                                             
+    • ExtendedWorkbenchLogic, Blueprint/RecipeRegistry (Override-Priorität), AutocrafterLogic in full.                   
+ • Add-on/Material:                                                                                                      
+    • MaterialRegistry (Element 31 / Gallium / WAFER-Form), ProcessModifier, ManualRegistry (DE/EN-Kapitel).             
+ • Build-Definition: pom.xml oder build.gradle(.kts).                                                                    
+
+2. JUnit 5 vs. das eingebaute JUnit-Shim                                                                                 
+
+Das Repo enthält src/test/java/org/junit/Test.java (eigene Annotation mit None extends Throwable) und                    
+src/test/java/org/junit/runner/Description.java, und StructureIndexTest extended TestCase. Das sieht nach einem          
+handgeschriebenen Mini-Testframework aus, das die offiziellen org.junit-Pakete nachahmt. Wenn junit-jupiter nicht als    
+echte Dependency im Build steht, läuft ein Jupiter-Test (org.junit.jupiter.api.Test, Assertions, @DisplayName) nie – und 
+ich würde aus Versehen das falsche org.junit.Test importieren.                                                           
+
+Bitte kläre mir:                                                                                                         
+
+ • (a) Soll ich echtes JUnit 5 (Jupiter) verwenden? Dann brauche ich die pom.xml/build.gradle zum Bestätigen der         
+   Dependency – und ich würde die Shim-Klassen org.junit.Test/org.junit.runner.Description im Build idealerweise         
+   ausklammern, damit es keine Kollision gibt.                                                                           
+ • (b) Oder soll der Test auf das vorhandene Shim/TestCase-Framework (JUnit-3-Stil, extends TestCase, testXxx-Methoden)  
+   setzen, damit er mit dem bestehenden Runner tatsächlich ausführbar ist?                                               
+
+Sobald du mir die Dateien unter (1) ergänzt und (2) beantwortest, liefere ich die komplette SysCoreEndToEndTest.java in  
+einem Zug.                                                                                                               
+
+Tokens: 2.3k sent, 1.9k received.
+
+src/test/java/org/junit/Test.java
+
+src/test/java/org/junit/runner/Description.java
+-------------------------------------------------------------------------------------------------------------------------
+
+► THINKING                                                                                                               
+
+The user says they added src/test/java/org/junit/Test.java and src/test/java/org/junit/runner/Description.java — but     
+those were already added earlier. They ask if there are others we should add. I need to answer in German, list the files 
+I need, and not produce code yet (since I still lack the production APIs). I should ask for the specific files.          
+
+I should be concise but complete: list the needed files grouped by subsystem, plus build file, plus the JUnit 5 question.
+
+No code changes needed yet — so no file listings. I must explain that.                                                   
+
+Let me write the German response.                                                                                        
+
+-------------------------------------------------------------------------------------------------------------------------
+
+► ANSWER                                                                                                                 
+
+Danke – die beiden Shim-Dateien (org.junit.Test, org.junit.runner.Description) hatte ich ja schon liegen, damit ist Punkt
+2 aus meiner letzten Nachricht noch nicht geklärt, aber die Dateien selbst sind da.                                      
+
+Es sind noch keine Code-Änderungen nötig bzw. möglich – ich kann SysCoreEndToEndTest.java aktuell nicht schreiben, weil  
+mir die Produktions-APIs fehlen. Ohne die echten Signaturen würde ich nur geraten, und das Ergebnis würde garantiert     
+nicht kompilieren.                                                                                                       
+
+Bitte füge dem Chat die folgenden Dateien hinzu:                                                                         
+
+Build / Test-Setup (am wichtigsten, um JUnit 5 zu entscheiden)                                                           
+
+ • pom.xml oder build.gradle / build.gradle.kts                                                                          
+ • ggf. der bestehende Test-Runner bzw. die Klasse, die TestCase ausführt (z. B. ein TestSuite/JUnitCore-Launcher), falls
+   es einen gibt                                                                                                         
+
+1) Power / Zero-Tick                                                                                                     
+
+ • ZeroTickTopologyGraph                                                                                                 
+ • BusbarNode                                                                                                            
+ • BreakerMiddleware                                                                                                     
+ • Conduit-/Kabeltypen inkl. 400V-3-Phasig (z. B. Conduit, ConduitType, VoltageTier)                                     
+ • die Netz-/FE-Converter-Quelle (400V/50Hz)                                                                             
+ • Tier1MachineLogic (Crusher) inkl. Arbeitsfortschritt/Effizienz                                                        
+ • der Lockout-/Reset-Mechanismus (State-Enum mit LOCKOUT, Reset-Methode)                                                
+
+2) Multiblock                                                                                                            
+
+ • StructureIndex                                                                                                        
+ • NodePos                                                                                                               
+ • DirectionA (bzw. Direction)                                                                                           
+ • PatternRequirement                                                                                                    
+ • MultiblockPattern und MultiblockRegistry in full (ich habe davon nur Fragmente)                                       
+
+3) Netzwerk                                                                                                              
+
+ • Observer, BasicSwitch, Router (VLAN-Bridging), Telemetry-Device                                                       
+ • die Klasse, die visibleDeviceIds, edgeLoadMbps und edgeCapacityMbps bereitstellt                                      
+ • Daten-/Traffic-Typen (z. B. BULK_STREAM, Kabelkapazität 1000 Mbit/s Copper)                                           
+
+4) Crafting                                                                                                              
+
+ • ExtendedWorkbenchLogic                                                                                                
+ • Blueprint / RecipeRegistry bzw. die Override-Priorität (Add-on vs. Core Tier-1)                                       
+ • AutocrafterLogic in full                                                                                              
+
+5) Add-on / Material                                                                                                     
+
+ • MaterialRegistry (Element 31 / Gallium / WAFER-Form)                                                                  
+ • ProcessModifier                                                                                                       
+ • ManualRegistry (DE/EN-Kapitel)                                                                                        
+
+6) Referenz-Test                                                                                                         
+
+ • src/test/java/de/mts/syscore/core/multiblock/StructureIndexTest.java in full – daraus geht u. a. hervor, ob der       
+   Codebase echtes Jupiter oder das TestCase-Shim nutzt, und wie Test-Doubles/Builder üblicherweise aufgebaut sind.      
+
+Zwei Rückfragen, die du mir direkt mit den Dateien beantworten kannst:                                                   
+
+ 1 JUnit 5 wirklich? Das Repo imitiert org.junit-Pakete selbst (org.junit.Test, org.junit.runner.Description) und        
+   StructureIndexTest extended junit.framework.TestCase. Wenn junit-jupiter nicht echte Dependency ist, läuft ein        
+   Jupiter-Test nie – und ich würde versehentlich das falsche org.junit.Test importieren. Sag mir: (a) echtes Jupiter    
+   (dann brauche ich die Build-Datei zur Bestätigung), oder (b) das vorhandene Shim/TestCase-Framework.                  
+ 2 Soll der Test eine echte Welt/Registry-Zustände mutieren? Für „deterministic LOCKOUT until reset" und „Auto-Build     
+   completion" brauche ich zu wissen, ob die Klassen statische Singletons (MultiblockRegistry.getInstance()) nutzen –    
+   dann brauche ich Setup/Teardown-Strategie zum Zurücksetzen.                                                           
+
+Sobald die Dateien da sind, liefere ich die komplette SysCoreEndToEndTest.java in einem Zug.                             
+
+Tokens: 3.8k sent, 1.1k received.
+
+build.gradle
+
+src/test/java/de/mts/syscore/core/multiblock/StructureIndexTest.java
+-------------------------------------------------------------------------------------------------------------------------
+
+► THINKING                                                                                                               
+
+The user added build.gradle and StructureIndexTest.java. But wait — the build.gradle they added earlier was the NeoForge 
+mod build.gradle (from the first message set). Actually in the earlier message they added build.gradle with NeoForge     
+plugin and no test dependencies. Hmm, but that build.gradle was in the "added files" list earlier. Now they say they     
+added build.gradle again.                                                                                                
+
+Key observation: the build.gradle has NO test dependencies at all — no JUnit. And the test sources use a hand-rolled shim
+(junit.framework.TestCase, org.junit.Test). Also sourceSets only defines main resources; there's no test configuration.  
+Actually with java-library plugin, src/test/java is a default source set, and test task exists but no test framework     
+dependency → the shim classes compile fine since they're self-contained (junit.framework.TestCase extends Assert — wait, 
+junit.framework.Assert is not in the repo listing... The summary shows src/test/java/junit/framework/TestCase.java       
+extends Assert. That Assert must be either a shim in the repo or from JUnit. Since there's no JUnit dependency in        
+build.gradle, there must be a junit/framework/Assert.java shim too. Hmm, but it wasn't listed. Actually the summary list 
+only listed some files. Let me not over-assume.                                                                          
+
+Important: build.gradle has no dependencies { } entries and no test framework. So JUnit 5 (Jupiter) is definitively NOT  
+available. Therefore writing a Jupiter test would not compile/run.                                                       
+
+So my answer: I still need the production API files. And I should point out that JUnit 5 is not available in build.gradle
+— so either add the dependency or use the shim.                                                                          
+
+The user asks "Let me know if there are others we should add." So I should respond with the list again, narrowed down,   
+and note the JUnit 5 finding.                                                                                            
+
+Should I make any code changes now? No — I can't write the test without the APIs. But maybe I could point out that       
+build.gradle needs a test dependency if they want JUnit 5. But I shouldn't change build.gradle without knowing. Actually,
+I could ask.                                                                                                             
+
+Let me be concise but concrete. I should avoid repeating the entire giant list verbatim again — but it's useful. Let me  
+structure it: first the finding about JUnit 5, then the decision needed, then the remaining files (grouped, shorter).    
+
+I must reply in German. No file listings needed since no changes yet.                                                    
+
+Let me write it.                                                                                                         
+
+Key point about build.gradle:                                                                                            
+
+ • plugins { id 'java-library' ... } — no id 'java' needed, java-library implies it.                                     
+ • dependencies { } is empty → no JUnit Jupiter, no JUnit Platform.                                                      
+ • sourceSets.main.resources configured, but no sourceSets.test config.                                                  
+ • java.toolchain.languageVersion = 25 — Java 25.                                                                        
+ • Also note: neoForge plugin — the test source set will be compiled against the main source set + Minecraft/NeoForge    
+   classes on classpath. That's fine for pure JVM tests but the test task will need the NeoForge runtime; typically pure 
+   unit tests work.                                                                                                      
+ • Also: there's no test { useJUnitPlatform() } block.                                                                   
+
+So: to run JUnit 5, we'd need:                                                                                           
+
+                                                                                                                         
+dependencies {                                                                                                           
+                                                                                                                         
+    testImplementation platform('org.junit:junit-bom:5.11.x')                                                            
+                                                                                                                         
+    testImplementation 'org.junit.jupiter:junit-jupiter'                                                                 
+                                                                                                                         
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'                                                         
+                                                                                                                         
+}                                                                                                                        
+                                                                                                                         
+                                                                                                                         
+                                                                                                                         
+test {                                                                                                                   
+                                                                                                                         
+    useJUnitPlatform()                                                                                                   
+                                                                                                                         
+}                                                                                                                        
+                                                                                                                         
+
+And the shim org.junit.Test would conflict? Actually org.junit.Test (JUnit 3/4 style package org.junit) — Jupiter uses   
+org.junit.jupiter.api.Test, so no direct conflict. But org.junit.runner.Description exists in JUnit 4 (junit:junit). If  
+junit4 isn't on classpath, no conflict. So coexistence is possible but ugly.                                             
+
+Also note: the shim org.junit.Test has expected() and timeout() — that's JUnit4-ish. And junit.framework.TestCase is     
+JUnit3. So the repo mimics JUnit 3/4.                                                                                    
+
+Also important: repositories { } is EMPTY in build.gradle! That means no repositories are declared → adding              
+testImplementation 'org.junit.jupiter:junit-jupiter' would fail to resolve because there's no repository to download     
+from. That's a crucial finding! The repositories {} block is empty (NeoForge MDG usually adds them via the moddev        
+plugin... actually moddev adds repositories automatically? Hmm. In NeoForge MDK, repositories { } is often empty and     
+moddev plugin injects maven.neoforged.net etc. But Maven Central for JUnit — moddev does add some. Not guaranteed.)      
+
+I should flag: repositories {} ist leer → für Jupiter-Maven-Artefakte muss vermutlich mavenCentral() ergänzt werden.     
+
+That's a genuinely useful expert observation.                                                                            
+
+Now the remaining files list. Let me make it tight and grouped, and mark which are absolutely blocking.                  
+
+Let me write the response.                                                                                               
+
+-------------------------------------------------------------------------------------------------------------------------
+
+► ANSWER                                                                                                                 
+
+Danke – damit ist Punkt 2 (Testframework) jetzt geklärt, und zwar eindeutig gegen JUnit 5. Zwei konkrete Befunde aus der 
+build.gradle:                                                                                                            
+
+Befund A: Es gibt gar keine Test-Dependency.                                                                             
+
+Der dependencies { }-Block ist komplett leer. Es gibt weder junit-jupiter noch junit-platform-launcher, und im test {    
+}-Block fehlt useJUnitPlatform(). Ein Jupiter-Test (org.junit.jupiter.api.Test, Assertions.*, @DisplayName) würde also   
+beim Kompilieren scheitern und wäre unabhängig davon nie ausführbar. Der Codebase nutzt stattdessen das handgeschriebene 
+Shim: junit.framework.TestCase (JUnit-3-Stil, setUp()/tearDown(), assertEquals(msg, expected, actual)) plus die          
+nachgebaute Annotation org.junit.Test – genau so, wie es StructureIndexTest macht.                                       
+
+Befund B: repositories { } ist leer.                                                                                     
+
+Selbst wenn ich Jupiter nachrüsten wollte, könnte Gradle die Artefakte nicht auflösen. Da der net.neoforged.moddev-Plugin
+nur die NeoForge-/Minecraft-Repos injiziert, bräuchte man für JUnit zusätzlich mavenCentral().                           
+
+Mein Vorschlag: Ich schreibe SysCoreEndToEndTest auf Basis des vorhandenen Shims (extends TestCase, testXxx-Methoden,    
+@Test aus org.junit.Test) – konsistent mit StructureIndexTest, ohne Build-Änderung, sofort lauffähig. Die von dir        
+gewünschten sechs Szenarien setze ich dann als sechs testXxx-Methoden mit @DisplayName-artigen Kommentaren um.           
+
+Bitte bestätige kurz: (a) Shim-Variante (empfohlen, kein Build-Eingriff) oder (b) echtes JUnit 5 – dann patche ich       
+build.gradle um mavenCentral(), junit-bom, junit-jupiter, junit-platform-launcher und test { useJUnitPlatform() }.       
+
+-------------------------------------------------------------------------------------------------------------------------
+
+Was ich zusätzlich brauche – weiterhin blockiert mich das Fehlen der Produktions-APIs. Ohne die echten Signaturen würde  
+ich nur raten:                                                                                                           
+
+Build/Runner                                                                                                             
+
+ • src/test/java/junit/framework/TestCase.java und src/test/java/junit/framework/Assert.java in full (ich brauche die    
+   exakten Assert-Signaturen, z. B. ob assertEquals(String, Object, Object) existiert)                                   
+ • ggf. ein Launcher/Runner, falls es einen gibt                                                                         
+
+1) Power / Zero-Tick                                                                                                     
+
+ • ZeroTickTopologyGraph, BusbarNode, BreakerMiddleware                                                                  
+ • Conduit-/Kabeltypen inkl. 400V-3-Phasig (Conduit, ConduitType, VoltageTier o. ä.)                                     
+ • die FE-Converter-/Netzquelle (400V/50Hz)                                                                              
+ • Tier1MachineLogic (Crusher) inkl. Arbeitsfortschritt/Effizienz                                                        
+ • Lockout-/Reset-Mechanismus (State-Enum mit LOCKOUT)                                                                   
+
+2) Multiblock                                                                                                            
+
+ • StructureIndex, NodePos, DirectionA, PatternRequirement                                                               
+ • MultiblockPattern und MultiblockRegistry in full (davon habe ich nur Fragmente; u. a. unklar, ob MultiblockRegistry   
+   ein Singleton mit getInstance() ist – die Summary zeigt beides, INSTANCE und new MultiblockRegistry() im Test)        
+
+3) Netzwerk                                                                                                              
+
+ • Observer, BasicSwitch, Router (VLAN-Bridging), Telemetry-Device                                                       
+ • die Klasse mit visibleDeviceIds, edgeLoadMbps, edgeCapacityMbps                                                       
+ • Traffic-/Kabeltypen (BULK_STREAM, Copper 1000 Mbit/s)                                                                 
+
+4) Crafting                                                                                                              
+
+ • ExtendedWorkbenchLogic, Blueprint/RecipeRegistry (Override-Priorität), AutocrafterLogic in full                       
+
+5) Add-on / Material                                                                                                     
+
+ • MaterialRegistry (Element 31 / Gallium / WAFER), ProcessModifier, ManualRegistry (DE/EN)                              
+
+Sobald du mir (a) oder (b) bestätigst und die Dateien dazu schickst, liefere ich die komplette SysCoreEndToEndTest.java  
+in einem Zug.                                                                                                            
+
+Tokens: 9.4k sent, 2.2k received.
+
+src/test/java/junit/framework/TestCase.java
+-------------------------------------------------------------------------------------------------------------------------
+
+► THINKING                                                                                                               
+
+The user keeps adding files. TestCase.java is added. I still need the production APIs. I should not write the test yet.  
+But maybe I should be more helpful: I could point out that TestCase extends org.junit.Assert, and I need Assert.java in  
+full (it's in the read-only list, so I need to ask to add it).                                                           
+
+Let me check: the read-only list includes src/test/java/org/junit/Assert.java. So I need to ask the user to add it to the
+chat.                                                                                                                    
+
+Also note: TestCase.runBare(Method) — the test framework requires a runner. There's no runner in the repo apparently.    
+Also note that TestCase has no run() method, so something must invoke runBare.                                           
+
+I should reply in German, explain no code changes yet, and list what's still needed. Also I should note the observation  
+about TestCase: it extends Assert, has runBare(Method) but no run(), so a runner is needed — ask if there's a runner     
+class.                                                                                                                   
+
+Also I could offer: if the user wants, I can start with the parts I can write... but no, better to be consistent and ask.
+
+Actually, maybe I should be pragmatic: the user has been adding files one at a time and asking "let me know if there are 
+others". I should give a concise, prioritized list. Let me keep it tight and prioritized, and note the specific gap:     
+org.junit.Assert (read-only, needs adding), plus the production classes.                                                 
+
+Let me write the reply in German, no file listings needed since no changes.                                              
+
+I should also mention that TestCase lacks a run()/runTest() method, so there must be a runner — ask for it.              
+
+Keep it reasonably concise but complete.                                                                                 
+
+-------------------------------------------------------------------------------------------------------------------------
+
+► ANSWER                                                                                                                 
+
+Danke, TestCase.java ist jetzt da. Daraus ergeben sich zwei neue Erkenntnisse, die den Umfang der noch offenen Fragen    
+präzisieren:                                                                                                             
+
+Befund C: TestCase hat keinen run()-Einstieg.                                                                            
+
+Die Klasse extended org.junit.Assert und bietet nur runBare(Method method). Es gibt kein run(), kein runTest() und keine 
+Reflektion über @Test-annotierte Methoden. Das heißt: Es muss im Repo einen Runner/Launcher geben, der die Testklassen   
+einsammelt, die Method-Objekte auflöst und runBare aufruft. Diesen Runner brauche ich, um sicherzustellen, dass mein     
+neuer Test überhaupt entdeckt wird (z. B. Namenskonvention testXxx, Registrierung in einer Suite-Klasse, Manifest-Eintrag
+o. ä.).                                                                                                                  
+
+Befund D: org.junit.Assert ist mir nur als Summary bekannt.                                                              
+
+Die Datei steht auf meiner Read-only-Liste, ich sehe aber nur Ausschnitte. Für den Test brauche ich die vollständige     
+Signaturliste – insbesondere ob es assertFalse(String, boolean), assertNull, assertNotNull, assertSame, fail(String) und 
+die assertEquals-Überloads für double/long mit Message gibt. StructureIndexTest verwendet assertFalse(msg, cond) und     
+assertEquals(msg, expected, actual) – das muss ich gegen die echte Implementierung prüfen, bevor ich es verwende.        
+
+-------------------------------------------------------------------------------------------------------------------------
+
+Noch offene Punkte – priorisiert:                                                                                        
+
+ 1 src/test/java/org/junit/Assert.java in full (Read-only-Liste → bitte explizit zum Chat hinzufügen). Höchste Priorität,
+   da ich jede Assert-Überladung exakt kennen muss.                                                                      
+ 2 Der Test-Runner/Launcher (siehe Befund C) – z. B. eine TestSuite, ein main-Launcher oder eine Gradle-Test-Config.     
+ 3 Entscheidung JUnit 5 vs. Shim aus meiner letzten Nachricht: (a) Shim-Variante extends TestCase (empfohlen, kein       
+   Build-Eingriff) oder (b) echtes Jupiter inkl. build.gradle-Patch.                                                     
+ 4 Die Produktions-APIs – weiterhin der eigentliche Blocker. Konkret:                                                    
+    • Power: ZeroTickTopologyGraph, BusbarNode, BreakerMiddleware, Conduit-/Spannungstypen (400V 3-Phasig),              
+      FE-Converter-Quelle, Tier1MachineLogic (Crusher), Lockout-/Reset-State-Enum                                        
+    • Multiblock: StructureIndex, NodePos, DirectionA, PatternRequirement, MultiblockPattern + MultiblockRegistry in full
+      (Singleton-getInstance() vs. new MultiblockRegistry() ist noch ungeklärt)                                          
+    • Netzwerk: Observer, BasicSwitch, Router (VLAN), Telemetry-Device, Klasse mit                                       
+      visibleDeviceIds/edgeLoadMbps/edgeCapacityMbps, Traffic-Typen (BULK_STREAM)                                        
+    • Crafting: ExtendedWorkbenchLogic, Blueprint/RecipeRegistry, AutocrafterLogic in full                               
+    • Add-on: MaterialRegistry (Element 31/Gallium/WAFER), ProcessModifier, ManualRegistry (DE/EN)                       
+
+Schick am besten Punkt 1 und 2 gleich mit – damit kann ich mindestens das Testgerüst (Klassenstruktur, setUp/tearDown,   
+Helper) verifiziert aufbauen, sobald auch die Produktionsklassen da sind.                                                
+
+Tokens: 11k sent, 1.3k received.
+
+src/test/java/org/junit/Assert.java
+Only 3 reflections allowed, stopping.
+
+===== [22:17:33] CMD: ./gradlew compileJava test =====
+Calculating task graph as no cached configuration is available for tasks: compileJava test
+> Task :processTestResources NO-SOURCE
+> Task :generateModMetadata
+> Task :processResources
+
+> Task :createMinecraftArtifacts
+Loaded 127 artifacts from /home/madmin/projects/syscore-core/.worktrees/T6_integration_and_api_verification/build/tmp/createMinecraftArtifacts/nfrt_artifact_manifest.properties
+[1m*** Started working on [4mdownloadManifest[23;0m[23;0m
+  ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
+ [1m[92m✓[23;0m Completed [4mdownloadManifest[23;0m in 0.42s
+[1m*** Started working on [4mdownloadJson[23;0m[23;0m
+ [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.01s
+[1m*** Started working on [4mdownloadClient[23;0m[23;0m
+[1m*** Started working on [4mdownloadServer[23;0m[23;0m
+ [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.08s
+ [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 0.08s
+[1m*** Started working on [4mpreProcessJar[23;0m[23;0m
+ [1m[92m♻[23;0m Used cache of [4mpreProcessJar[23;0m in 0.00s
+[1m*** Started working on [4mdecompile[23;0m[23;0m
+ [1m[92m♻[23;0m Used cache of [4mdecompile[23;0m in 0.00s
+[1m*** Started working on [4mpatch[23;0m[23;0m
+ [1m[92m♻[23;0m Used cache of [4mpatch[23;0m in 0.00s
+[1m*** Started working on [4mapplyNeoforgePatches[23;0m[23;0m
+ [1m[92m♻[23;0m Used cache of [4mapplyNeoforgePatches[23;0m in 0.00s
+[1m*** Started working on [4mtransformSources[23;0m[23;0m
+ [1m[92m♻[23;0m Used cache of [4mtransformSources[23;0m in 0.00s
+[1m*** Started working on [4mrecompile[23;0m[23;0m
+ [1m[92m♻[23;0m Used cache of [4mrecompile[23;0m in 0.00s
+[1m*** Started working on [4mmergeWithSources[23;0m[23;0m
+ [1m[92m♻[23;0m Used cache of [4mmergeWithSources[23;0m in 0.00s
+Total runtime: 3.13s
+
+
+> Task :compileJava
+> Task :classes
+> Task :compileTestJava
+> Task :testClasses
+> Task :test FROM-CACHE
+
+[Incubating] Problems report is available at: file:///home/madmin/projects/syscore-core/.worktrees/T6_integration_and_api_verification/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 6s
+6 actionable tasks: 5 executed, 1 from cache
+Configuration cache entry stored.
